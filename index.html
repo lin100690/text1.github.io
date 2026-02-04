@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>肺炎健康宣教 - 预防与治疗知识</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f9fc;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background: linear-gradient(135deg, #1a6dbb 0%, #0d4a8a 100%);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: #e6f2ff;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* 导航 */
+        nav {
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 25px auto;
+            max-width: 1000px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .nav-list {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .nav-item {
+            margin: 5px 15px;
+        }
+        
+        .nav-link {
+            color: #1a6dbb;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 8px 15px;
+            border-radius: 30px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background-color: #e6f2ff;
+            color: #0d4a8a;
+        }
+        
+        /* 主要内容区域 */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-top: 5px solid #1a6dbb;
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        h2 {
+            color: #0d4a8a;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e6f2ff;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+        
+        h3 {
+            color: #1a6dbb;
+            margin: 25px 0 15px;
+            font-size: 1.4rem;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+        
+        ul, ol {
+            padding-left: 25px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .highlight {
+            background-color: #e6f2ff;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #1a6dbb;
+            margin: 20px 0;
+        }
+        
+        .warning {
+            background-color: #fff8e6;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #ff9800;
+            margin: 20px 0;
+        }
+        
+        .warning h4 {
+            color: #e65100;
+            display: flex;
+            align-items: center;
+        }
+        
+        .warning i {
+            margin-right: 10px;
+        }
+        
+        /* 侧边栏 */
+        .sidebar {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+        }
+        
+        .sidebar h3 {
+            margin-top: 0;
+            color: #0d4a8a;
+        }
+        
+        .info-box {
+            background-color: #f0f8ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .info-box h4 {
+            color: #1a6dbb;
+            margin-bottom: 10px;
+        }
+        
+        .emergency-contact {
+            background-color: #ffe6e6;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 25px;
+        }
+        
+        .emergency-contact h4 {
+            color: #c62828;
+            margin-bottom: 10px;
+        }
+        
+        .phone {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #c62828;
+            margin: 10px 0;
+        }
+        
+        /* 图片和图标样式 */
+        .img-container {
+            text-align: center;
+            margin: 25px 0;
+        }
+        
+        .pneumonia-img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .icon-list {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+        
+        .icon-item {
+            text-align: center;
+            width: 120px;
+            margin: 10px;
+        }
+        
+        .icon-circle {
+            background-color: #e6f2ff;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.8rem;
+            color: #1a6dbb;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: #0d4a8a;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 300px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            color: #e6f2ff;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #b3d9ff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #b3d9ff;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .nav-list {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-item {
+                margin: 5px 0;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .footer-section {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部 -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-lungs"></i>
+                </div>
+                <h1>肺炎健康宣教</h1>
+                <p class="subtitle">了解肺炎的预防、症状与治疗，掌握正确的防护知识，保护您和家人的健康</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- 导航 -->
+    <div class="container">
+        <nav>
+            <ul class="nav-list">
+                <li class="nav-item"><a href="#overview" class="nav-link active">肺炎概述</a></li>
+                <li class="nav-item"><a href="#symptoms" class="nav-link">症状识别</a></li>
+                <li class="nav-item"><a href="#prevention" class="nav-link">预防措施</a></li>
+                <li class="nav-item"><a href="#treatment" class="nav-link">治疗方法</a></li>
+                <li class="nav-item"><a href="#care" class="nav-link">家庭护理</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- 主要内容 -->
+    <div class="container">
+        <div class="main-content">
+            <!-- 左侧主要内容 -->
+            <div class="content-left">
+                <!-- 肺炎概述 -->
+                <section id="overview" class="card">
+                    <h2><i class="fas fa-info-circle"></i> 肺炎概述</h2>
+                    <p>肺炎是指肺部组织发生炎症，通常由细菌、病毒或真菌感染引起。肺炎可影响一个或两个肺叶，导致肺泡充满脓液或其他液体，从而影响氧气交换功能。</p>
+                    
+                    <div class="img-container">
+                        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="肺部健康示意图" class="pneumonia-img">
+                    </div>
+                    
+                    <p>肺炎是一种常见的呼吸道感染，可发生于任何年龄段，但婴幼儿、老年人和免疫系统较弱的人群更容易感染且症状可能更严重。</p>
+                    
+                    <h3>常见病原体</h3>
+                    <ul>
+                        <li><strong>细菌性肺炎：</strong>最常见的是肺炎链球菌，还有流感嗜血杆菌、金黄色葡萄球菌等</li>
+                        <li><strong>病毒性肺炎：</strong>流感病毒、呼吸道合胞病毒、新冠病毒等</li>
+                        <li><strong>非典型病原体：</strong>肺炎支原体、肺炎衣原体等</li>
+                        <li><strong>真菌性肺炎：</strong>常见于免疫系统受损的人群</li>
+                    </ul>
+                </section>
+
+                <!-- 症状识别 -->
+                <section id="symptoms" class="card">
+                    <h2><i class="fas fa-stethoscope"></i> 症状识别</h2>
+                    <p>肺炎的症状可以从轻微到严重不等，取决于病原体类型、年龄和整体健康状况。了解这些症状有助于及早识别和治疗。</p>
+                    
+                    <div class="icon-list">
+                        <div class="icon-item">
+                            <div class="icon-circle">
+                                <i class="fas fa-thermometer-half"></i>
+                            </div>
+                            <p>发热</p>
+                        </div>
+                        <div class="icon-item">
+                            <div class="icon-circle">
+                                <i class="fas fa-cough"></i>
+                            </div>
+                            <p>咳嗽</p>
+                        </div>
+                        <div class="icon-item">
+                            <div class="icon-circle">
+                                <i class="fas fa-wind"></i>
+                            </div>
+                            <p>呼吸困难</p>
+                        </div>
+                        <div class="icon-item">
+                            <div class="icon-circle">
+                                <i class="fas fa-tired"></i>
+                            </div>
+                            <p>胸痛</p>
+                        </div>
+                    </div>
+                    
+                    <h3>典型症状</h3>
+                    <ul>
+                        <li>咳嗽（可能伴有黄绿色或带血的痰）</li>
+                        <li>发热、寒战、出汗</li>
+                        <li>呼吸急促或呼吸困难</li>
+                        <li>胸痛，深呼吸或咳嗽时加重</li>
+                        <li>疲劳、乏力</li>
+                        <li>食欲不振</li>
+                        <li>恶心、呕吐或腹泻（尤其是儿童）</li>
+                    </ul>
+                    
+                    <div class="warning">
+                        <h4><i class="fas fa-exclamation-triangle"></i> 需要立即就医的症状</h4>
+                        <p>如果出现以下任何症状，请立即就医：</p>
+                        <ul>
+                            <li>呼吸困难或呼吸急促</li>
+                            <li>胸部持续疼痛</li>
+                            <li>高烧（39°C或以上）不退</li>
+                            <li>咳嗽加重，特别是咳血</li>
+                            <li>意识混乱（尤其老年人）</li>
+                            <li>嘴唇或指甲发紫（缺氧迹象）</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- 预防措施 -->
+                <section id="prevention" class="card">
+                    <h2><i class="fas fa-shield-alt"></i> 预防措施</h2>
+                    <p>预防肺炎的关键在于增强免疫力、减少感染机会和接种疫苗。以下措施可以有效降低肺炎风险：</p>
+                    
+                    <h3>疫苗接种</h3>
+                    <ul>
+                        <li><strong>肺炎球菌疫苗：</strong>适用于儿童、65岁以上老人和特定高风险人群</li>
+                        <li><strong>流感疫苗：</strong>每年接种，因为流感可能引发肺炎</li>
+                        <li><strong>COVID-19疫苗：</strong>降低新冠病毒感染及并发症风险</li>
+                    </ul>
+                    
+                    <h3>日常生活预防</h3>
+                    <ul>
+                        <li><strong>勤洗手：</strong>使用肥皂和水或含酒精的洗手液</li>
+                        <li><strong>戴口罩：</strong>在人群密集或呼吸道疾病高发季节</li>
+                        <li><strong>保持社交距离：</strong>避免与有呼吸道症状的人密切接触</li>
+                        <li><strong>戒烟：</strong>吸烟会损害肺部防御机制</li>
+                        <li><strong>健康生活：</strong>均衡饮食、适量运动、充足睡眠以增强免疫力</li>
+                        <li><strong>管理慢性病：</strong>控制糖尿病、心脏病等基础疾病</li>
+                    </ul>
+                    
+                    <div class="highlight">
+                        <h4>手部卫生的正确方法</h4>
+                        <p>用肥皂和流动水洗手至少20秒，或使用含至少60%酒精的免洗洗手液。特别在以下情况后：咳嗽或打喷嚏后、照顾病人前后、准备食物前后、进食前、如厕后。</p>
+                    </div>
+                </section>
+
+                <!-- 治疗方法 -->
+                <section id="treatment" class="card">
+                    <h2><i class="fas fa-heartbeat"></i> 治疗方法</h2>
+                    <p>肺炎的治疗取决于病因、严重程度和患者的整体健康状况。务必在医生指导下进行治疗。</p>
+                    
+                    <h3>细菌性肺炎治疗</h3>
+                    <p>通常使用抗生素治疗。根据病原体和严重程度，医生会开具合适的抗生素。务必完成整个疗程，即使症状好转也不要提前停药。</p>
+                    
+                    <h3>病毒性肺炎治疗</h3>
+                    <p>大多数病毒性肺炎无特异性抗病毒药物，主要采取支持性治疗。对于流感病毒，可使用抗病毒药物如奥司他韦。充分休息、补液和对症治疗是关键。</p>
+                    
+                    <h3>重症肺炎治疗</h3>
+                    <p>严重肺炎可能需要住院治疗，包括：</p>
+                    <ul>
+                        <li>静脉注射抗生素</li>
+                        <li>氧气疗法或呼吸机支持</li>
+                        <li>静脉输液维持水电解质平衡</li>
+                        <li>对症治疗（退烧、止咳等）</li>
+                    </ul>
+                    
+                    <div class="warning">
+                        <h4><i class="fas fa-pills"></i> 用药注意事项</h4>
+                        <p>不要自行使用抗生素，不当使用可能导致耐药性。严格按照医嘱用药，完成整个疗程。如有不良反应，及时联系医生。</p>
+                    </div>
+                </section>
+
+                <!-- 家庭护理 -->
+                <section id="care" class="card">
+                    <h2><i class="fas fa-home"></i> 家庭护理</h2>
+                    <p>轻度肺炎患者可以在家治疗和康复，正确的家庭护理有助于加快恢复。</p>
+                    
+                    <h3>休息与活动</h3>
+                    <ul>
+                        <li>保证充分休息，避免劳累</li>
+                        <li>症状改善后可逐渐增加活动量</li>
+                        <li>保持半卧位有助于呼吸</li>
+                    </ul>
+                    
+                    <h3>饮食与水分</h3>
+                    <ul>
+                        <li>多喝水以稀释痰液，防止脱水</li>
+                        <li>摄入高蛋白、高维生素的易消化食物</li>
+                        <li>少量多餐，避免过饱影响呼吸</li>
+                        <li>避免饮酒和吸烟</li>
+                    </ul>
+                    
+                    <h3>症状缓解</h3>
+                    <ul>
+                        <li>按医嘱使用退烧药（如对乙酰氨基酚）</li>
+                        <li>使用加湿器保持空气湿润，缓解咳嗽</li>
+                        <li>深呼吸练习有助于清除肺部分泌物</li>
+                    </ul>
+                    
+                    <div class="highlight">
+                        <h4>康复监测</h4>
+                        <p>居家康复期间，密切监测体温、呼吸频率和症状变化。如果症状加重或出现新症状，应及时联系医生。完全康复可能需要几周时间，期间避免接触呼吸道感染患者。</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 右侧侧边栏 -->
+            <div class="sidebar">
+                <div class="info-box">
+                    <h4><i class="fas fa-calendar-check"></i> 高危人群</h4>
+                    <p>以下人群患肺炎风险更高，需特别注意：</p>
+                    <ul>
+                        <li>65岁以上老年人</li>
+                        <li>5岁以下儿童</li>
+                        <li>吸烟者</li>
+                        <li>慢性病患者（肺病、心脏病、糖尿病等）</li>
+                        <li>免疫系统较弱者</li>
+                    </ul>
+                </div>
+                
+                <div class="info-box">
+                    <h4><i class="fas fa-clipboard-check"></i> 肺炎自检要点</h4>
+                    <p>如果您有以下情况，请考虑就医检查：</p>
+                    <ul>
+                        <li>咳嗽持续超过一周</li>
+                        <li>发热伴随咳嗽或呼吸困难</li>
+                        <li>深呼吸时胸痛</li>
+                        <li>不明原因的疲劳和虚弱</li>
+                    </ul>
+                </div>
+                
+                <div class="info-box">
+                    <h4><i class="fas fa-hospital"></i> 就医准备</h4>
+                    <p>就诊时准备好以下信息：</p>
+                    <ul>
+                        <li>症状开始时间及变化</li>
+                        <li>体温记录</li>
+                        <li>用药史和过敏史</li>
+                        <li>近期旅行史和接触史</li>
+                    </ul>
+                </div>
+                
+                <div class="emergency-contact">
+                    <h4><i class="fas fa-phone-alt"></i> 紧急联系电话</h4>
+                    <p>如有紧急情况，请立即拨打：</p>
+                    <div class="phone">120</div>
+                    <p>或前往最近医院急诊科</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>肺炎健康宣教</h3>
+                    <p>本网站提供肺炎相关的健康知识，旨在提高公众对肺炎的认识和预防能力。内容仅供参考，不能替代专业医疗建议。</p>
+                    <p>如有健康问题，请咨询专业医疗人员。</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="#overview">肺炎概述</a></li>
+                        <li><a href="#symptoms">症状识别</a></li>
+                        <li><a href="#prevention">预防措施</a></li>
+                        <li><a href="#treatment">治疗方法</a></li>
+                        <li><a href="#care">家庭护理</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>更多资源</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">肺炎疫苗接种点查询</a></li>
+                        <li><a href="#">呼吸道疾病预防指南</a></li>
+                        <li><a href="#">儿童肺炎防护手册</a></li>
+                        <li><a href="#">老年人肺炎预防要点</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 肺炎健康宣教网 | 本网站仅为健康知识科普，不提供医疗诊断服务</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 平滑滚动到锚点
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // 移除所有active类
+                document.querySelectorAll('.nav-link').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // 添加active类到当前链接
+                this.classList.add('active');
+                
+                // 获取目标元素
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                // 滚动到目标元素
+                window.scrollTo({
+                    top: targetElement.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // 根据滚动位置高亮导航项
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // 页面加载时显示欢迎提示
+        window.addEventListener('load', function() {
+            console.log('肺炎健康宣教页面已加载完毕。健康知识，预防为先！');
+        });
+    </script>
+</body>
+</html>
